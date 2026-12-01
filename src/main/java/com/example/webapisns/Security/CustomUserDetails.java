@@ -1,8 +1,8 @@
 package com.example.webapisns.Security;
 
+import com.example.webapisns.dto.User;
 import jakarta.annotation.Nullable;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
