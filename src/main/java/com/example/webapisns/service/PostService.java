@@ -2,6 +2,8 @@ package com.example.webapisns.service;
 
 import com.example.webapisns.dto.Post;
 import com.example.webapisns.dto.User;
+import com.example.webapisns.exception.PostAccessDeniedException;
+import com.example.webapisns.exception.PostArgumentNotValidException;
 import com.example.webapisns.exception.PostNotFoundException;
 import com.example.webapisns.repository.PostRepository;
 import org.springframework.stereotype.Service;
@@ -40,9 +42,17 @@ public class PostService {
         Post post = findById(id);
         verifyOwner(post, username);
         post.setContent(request.getContent().trim());
-        return postRepository.
+        return postRepository.update(post);
     }
-    public void deleteById(long id) {
+    public void deleteById(long id, String username) {
+        Post post = findById(id);
+        verifyOwner(post, username);
         postRepository.deleteById(id);
+    }
+    private void verifyOwner(Post post, String username) {
+        if (!post.getAuthorUsername().equals(username)) throw new PostAccessDeniedException("自分の投稿だけ変更できます");
+    }
+    private void validateContent(String content) {
+        if (content == null || content.isBlank() || content.length() > 280) throw new PostArgumentNotValidException("投稿は1~280文字で入力してください");
     }
 }
