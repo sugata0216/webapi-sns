@@ -14,7 +14,16 @@ public class UserRepository {
     public User selectUserByUsername(String username) {
         return userMapper.selectUserByUsername(username);
     }
+    public User selectUserByLoginIdentifier(String identifier) {
+        return userMapper.selectUserByIdentifier(identifier);
+    }
+    public void insertUser(User user) {
+        userMapper.insertUser(user);
+    }
     public void insertUser(String username, String encodedPassword) {
-        userMapper.insertUser(username, encodedPassword);
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(encodedPassword);
+        userMapper.insertUser(user);
     }
 }
