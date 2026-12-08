@@ -15,7 +15,7 @@ public class UserRepository {
         return userMapper.selectUserByUsername(username);
     }
     public User selectUserByLoginIdentifier(String identifier) {
-        return userMapper.selectUserByIdentifier(identifier);
+        return userMapper.selectUserByLoginIdentifier(identifier);
     }
     public void insertUser(User user) {
         userMapper.insertUser(user);
@@ -25,5 +25,11 @@ public class UserRepository {
         user.setUsername(username);
         user.setPassword(encodedPassword);
         userMapper.insertUser(user);
+    }
+    public User selectUserByEmail(String email) {
+        return userMapper.selectUserByUsername(email);
+    }
+    public int updatePassword(long userId, String encodePassword) {
+        return userMapper.updatePassword(userId, encodePassword);
     }
 }
