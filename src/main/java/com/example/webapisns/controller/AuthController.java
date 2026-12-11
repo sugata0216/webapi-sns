@@ -6,9 +6,7 @@ import com.example.webapisns.dto.LoginResponse;
 import com.example.webapisns.dto.RegisterRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/api/auth")
@@ -19,6 +17,7 @@ public class AuthController {
         this.authenticationService = authenticationService;
     }
     @PostMapping("/login")
+    @ResponseBody
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
         LoginResponse response = authenticationService.authentication(loginRequest);
         return ResponseEntity.ok(response);
@@ -27,5 +26,9 @@ public class AuthController {
     public ResponseEntity<LoginResponse> register(@RequestBody RegisterRequest registerRequest) {
         LoginResponse response = authenticationService.register(registerRequest);
         return ResponseEntity.ok(response);
+    }
+    @GetMapping("/login")
+    public String login() {
+        return "login";
     }
 }
