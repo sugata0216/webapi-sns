@@ -63,3 +63,17 @@ input {
     color: #999;
     margin: 1rem 0;
 }
+
+.signup {
+    margin-top: 24px;
+    color: #999;
+    font-size: 14px;
+}
+.signup a {
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+}
+.signup a:hover {
+    text-decoration: underline;
+}

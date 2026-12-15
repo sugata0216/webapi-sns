@@ -4,7 +4,10 @@ form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorMessage.hidden = true;
     const body = {
-        username: form.username.value,
+        username: form.username.value.trim(),
+        email: form.email.value.trim(),
+        // 未入力なら空文字ではなくnullを送る
+        phoneNumber: form.phoneNumber.value.trim() || null,
         password: form.password.value
     };
     try {
