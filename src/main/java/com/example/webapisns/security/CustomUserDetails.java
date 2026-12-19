@@ -1,4 +1,4 @@
-package com.example.webapisns.Security;
+package com.example.webapisns.security;
 
 import com.example.webapisns.dto.User;
 import jakarta.annotation.Nullable;
