@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>ログイン</title>
-    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" href="/css/login.css">
 </head>
 <body>
 <main class="login-container">
-    <form th:action="@{/login}" method="post" id="loginForm">
+    <form id="loginForm">
         <input type="text" name="identifier"
             placeholder="ユーザーネーム、携帯電話番号またはメールアドレス" required>
         <input type="password" name="password" placeholder="パスワード" required>
-        <p class="error" th:if="${param.error}" id="errorMessage" hidden></p>
+        <p class="error" id="errorMessage" hidden></p>
         <button type="submit" class="login-button">ログイン</button>
     </form>
     <a href="#" class="forgot">パスワードを忘れた場合</a>
@@ -20,5 +20,6 @@
         <a th:href="@{/register}">新規登録</a>
     </p>
 </main>
+<script src="/js/login.js"></script>
 </body>
 </html>

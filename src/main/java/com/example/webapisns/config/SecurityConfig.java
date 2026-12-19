@@ -34,7 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/", "/favicon.ico", "/css/**", "/js/**", "/login", "/images/**", "/register").permitAll()
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
     @Bean

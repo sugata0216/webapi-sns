@@ -14,8 +14,8 @@ import java.util.Date;
 public class JwtService {
     @Value("${JWT_SECRET}")
     private String secret;
-    @Value("600000")
-    private Long expiration;
+    @Value("${jwt.expiration-ms:3600000}") // 未設定なら1時間
+    private long expiration;
     private SecretKey getSigningKey() {
         byte[] decodedKey = Base64.getDecoder().decode(secret);
         return Keys.hmacShaKeyFor(decodedKey);

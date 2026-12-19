@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ホーム</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+    <main class="login-container">
+        <h1>ログインしました</h1>
+        <button id="logoutButton" class="login-button">ログアウト</button>
+    </main>
+    <script>
+        // トークンが無ければログイン画面へ
+        if (!localStorage.getItem('token')) {
+            location.href = '/login'
+        }
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            location.href = '/login';
+        });
+    </script>
+</body>
+</html>

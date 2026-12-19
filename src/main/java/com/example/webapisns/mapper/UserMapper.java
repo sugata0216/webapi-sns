@@ -5,7 +5,7 @@ import org.apache.ibatis.annotations.*;
 
 @Mapper
 public interface UserMapper {
-    @Select("SELECT user_id, username, password, email, phone_number,  created_at FROM users WHERE username = #{username}")
+    @Select("SELECT user_id, username, password, email, phone_number, created_at FROM users WHERE username = #{username}")
     User selectUserByUsername(String username);
     @Select("SELECT user_id, username, password, email, phone_number, created_at " +
             "FROM users WHERE username = #{identifier} " +
@@ -16,7 +16,7 @@ public interface UserMapper {
             "VALUES (#{username}, #{password}, #{email}, #{phoneNumber}, CURRENT_TIMESTAMP)")
     @Options(useGeneratedKeys = true, keyProperty = "userId", keyColumn = "user_id")
     int insertUser(User user);
-    @Select("SELECT user_id, username, password, email, phone_number, created_at" +
+    @Select("SELECT user_id, username, password, email, phone_number, created_at " +
             "FROM users WHERE LOWER(email) = LOWER(#{email})")
     User selectUserByEmail(String email);
     @Update("UPDATE users SET password = #{encodedPassword} WHERE user_id = #{userId}")

@@ -10,10 +10,11 @@
 <main class="login-container">
     <h1>アカウントを作成</h1>
     <form id="registerForm">
-        <input type="text" name="username" placeholder="ユーザーネーム" required>
+        <input type="text" name="username" placeholder="ユーザーネーム"
+               pattern="[A-Za-z0-9_]{3,30}" title="英数字とアンダースコア、3~30文字" required>
         <input type="email" name="email" placeholder="メールアドレス" required>
         <input type="tel" name="phoneNumber" placeholder="携帯電話番号(任意)">
-        <input type="password" name="password" placeholder="パスワード" required minlength="8">
+        <input type="password" name="password" placeholder="パスワード" minlength="8" required>
         <p id="errorMessage" class="error" hidden></p>
         <button type="submit" class="login-button">登録する</button>
     </form>
